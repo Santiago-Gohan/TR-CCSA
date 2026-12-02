@@ -2,29 +2,33 @@
    VARIABLES Y RESET GENERAL
    ========================================= */
 :root {
-    --verde-oscuro: #0A3622;
-    --verde-sena: #39A900;
-    --verde-sena-hover: #2E8B00;
-    --fondo-general: #F3F5F4;
-    --blanco: #FFFFFF;
-    --texto-principal: #1E293B;
-    --texto-secundario: #64748B;
-    --borde-input: #CBD5E1;
-    --rojo-error: #DC2626;
-    --fondo-error: #FEE2E2;
-    --sombra-tarjeta: 0 10px 25px rgba(0, 0, 0, 0.08);
+    /* Paleta corporativa y de estados de la interfaz */
+    --verde-oscuro: #0A3622;       /* Color principal oscuro (banners, tarjetas destacadas y títulos) */
+    --verde-sena: #39A900;         /* Verde institucional SENA para acciones principales y acentos */
+    --verde-sena-hover: #2E8B00;   /* Tono más oscuro al pasar el cursor sobre botones verdes */
+    --fondo-general: #F3F5F4;      /* Fondo neutro claro de toda la aplicación */
+    --blanco: #FFFFFF;             /* Superficie de tarjetas, contenedores y textos claros */
+    --texto-principal: #1E293B;    /* Color principal de lectura para textos y etiquetas */
+    --texto-secundario: #64748B;   /* Color gris para subtítulos, fechas y textos auxiliares */
+    --borde-input: #CBD5E1;        /* Borde estándar para campos de formulario y radios */
+    --rojo-error: #DC2626;         /* Color de alerta/error para mensajes y estados negativos */
+    --fondo-error: #FEE2E2;        /* Fondo suave para alertas de error */
+    --sombra-tarjeta: 0 10px 25px rgba(0, 0, 0, 0.08); /* Sombra difuminada para dar elevación */
 }
 
+/* Reset global para homogeneizar márgenes, cajas y tipografía entre navegadores */
 * {
     margin: 0;
     padding: 0;
-    box-sizing: border-box;
+    box-sizing: border-box; /* Incluye padding y borde dentro del ancho/alto total */
     font-family: 'Inter', sans-serif;
 }
 
 /* =========================================
    ESTILOS DE LA PANTALLA DE LOGIN
    ========================================= */
+
+/* Centra el contenedor de inicio de sesión vertical y horizontalmente en pantalla completa */
 .login-body {
     background-color: var(--fondo-general);
     min-height: 100vh;
@@ -34,6 +38,7 @@
     padding: 20px;
 }
 
+/* Tarjeta principal dividida en dos columnas: banner informativo (42%) y formulario (58%) */
 .login-container {
     background-color: var(--blanco);
     width: 100%;
@@ -43,7 +48,7 @@
     box-shadow: var(--sombra-tarjeta);
     display: grid;
     grid-template-columns: 42% 58%;
-    overflow: hidden;
+    overflow: hidden; /* Recorta las esquinas internas para respetar el border-radius */
 }
 
 /* --- Panel Izquierdo (Banner Verde Oscuro) --- */
@@ -53,7 +58,7 @@
     padding: 40px 35px;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+    justify-content: space-between; /* Distribuye encabezado, mensaje central y pie del banner */
 }
 
 .banner-header {
@@ -62,6 +67,7 @@
     gap: 10px;
 }
 
+/* Etiqueta distintiva con el verde institucional */
 .badge-sena {
     background-color: var(--verde-sena);
     color: var(--blanco);
@@ -85,6 +91,7 @@
     margin-bottom: 16px;
 }
 
+/* Resalta precios o valores clave dentro del titular del banner */
 .price-highlight {
     color: var(--verde-sena);
     display: inline-block;
@@ -97,6 +104,7 @@
     line-height: 1.5;
 }
 
+/* Pequeña píldora informativa translúcida en la parte inferior del banner */
 .info-pill {
     background-color: rgba(255, 255, 255, 0.08);
     border: 1px solid rgba(255, 255, 255, 0.15);
@@ -133,6 +141,7 @@
     margin-bottom: 28px;
 }
 
+/* Caja de alerta para errores de validación o credenciales inválidas */
 .alert-error {
     background-color: var(--fondo-error);
     color: var(--rojo-error);
@@ -155,6 +164,7 @@
     margin-bottom: 8px;
 }
 
+/* Fila superior de un campo para alinear etiqueta y enlace secundario (ej. "¿Olvidaste tu contraseña?") */
 .label-row {
     display: flex;
     justify-content: space-between;
@@ -163,7 +173,7 @@
 }
 
 .label-row label {
-    margin-bottom: 0;
+    margin-bottom: 0; /* Evita doble margen vertical dentro de .label-row */
 }
 
 .link-forgot {
@@ -187,12 +197,14 @@
     transition: border-color 0.2s, box-shadow 0.2s;
 }
 
+/* Resalta el input enfocado con borde verde y halo suave */
 .input-group input:focus {
     outline: none;
     border-color: var(--verde-sena);
     box-shadow: 0 0 0 3px rgba(57, 169, 0, 0.15);
 }
 
+/* Botón principal de acción */
 .btn-primary {
     width: 100%;
     background-color: var(--verde-sena);
@@ -231,6 +243,7 @@
 /* =========================================
    RESPONSIVE (VERSIÓN MÓVIL FIGMA)
    ========================================= */
+/* En pantallas de 768px o menos, apila el banner y el formulario en una sola columna */
 @media (max-width: 768px) {
     .login-container {
         grid-template-columns: 1fr;
@@ -263,6 +276,7 @@
     color: var(--texto-principal);
 }
 
+/* Barra superior de navegación con marca a la izquierda y datos de usuario a la derecha */
 .topbar {
     background-color: var(--blanco);
     padding: 14px 32px;
@@ -290,6 +304,7 @@
     gap: 16px;
 }
 
+/* Insignia que muestra el número de ficha del aprendiz */
 .user-ficha {
     font-size: 0.85rem;
     color: var(--texto-secundario);
@@ -306,6 +321,7 @@
     font-weight: 600;
 }
 
+/* Contenedor principal centrado del panel */
 .dashboard-container {
     max-width: 1040px;
     margin: 30px auto;
@@ -326,6 +342,7 @@
     border-left: 4px solid var(--verde-sena);
 }
 
+/* Cuadrícula de dos columnas: columna principal más ancha (1.35fr) y ficha/QR lateral (1fr) */
 .dashboard-grid {
     display: grid;
     grid-template-columns: 1.35fr 1fr;
@@ -364,6 +381,7 @@
     margin-top: 4px;
 }
 
+/* Pastilla de estado de la convocatoria/cupos */
 .status-pill {
     padding: 5px 12px;
     border-radius: 20px;
@@ -381,6 +399,7 @@
     color: var(--rojo-error);
 }
 
+/* Recuadro contador de cupos disponibles/asignados */
 .counter-box {
     background-color: #F8FAFC;
     border: 1px solid #E2E8F0;
@@ -415,6 +434,7 @@
     margin-bottom: 10px;
 }
 
+/* Opciones de método de pago en dos columnas */
 .payment-options {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -434,6 +454,7 @@
     font-weight: 500;
 }
 
+/* Resalta visualmente la opción de radio seleccionada (compatible con navegadores modernos) */
 .radio-card:has(input:checked) {
     border-color: var(--verde-sena);
     background-color: #F0FDF4;
@@ -473,6 +494,7 @@
     text-align: center;
 }
 
+/* Cambia a rojo oscuro cuando la ficha ha expirado */
 .ticket-card.ticket-expired {
     background-color: #7F1D1D;
 }
@@ -490,6 +512,7 @@
     margin: 4px 0 18px;
 }
 
+/* Contenedor blanco para garantizar buen contraste al leer el código QR */
 .qr-wrapper {
     background-color: var(--blanco);
     padding: 16px;
@@ -528,6 +551,7 @@
     padding: 5px 0;
 }
 
+/* Botón ámbar para pago en línea */
 .btn-pay-online {
     width: 100%;
     background-color: #F59E0B;
@@ -552,6 +576,7 @@
     line-height: 1.4;
 }
 
+/* Estado vacío cuando el aprendiz aún no tiene una ficha asignada */
 .ticket-placeholder {
     text-align: center;
     padding: 45px 25px;
@@ -568,6 +593,7 @@
     line-height: 1.5;
 }
 
+/* Adaptación móvil del panel de aprendiz */
 @media (max-width: 768px) {
     .dashboard-grid {
         grid-template-columns: 1fr;
@@ -586,6 +612,7 @@
     padding: 0 20px 40px;
 }
 
+/* Cuadrícula de 4 tarjetas de indicadores clave (KPIs) */
 .kpi-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -619,6 +646,7 @@
     color: var(--verde-sena);
 }
 
+/* Distribución de paneles administrativos: validador/controles y tabla de registros */
 .admin-panels-grid {
     display: grid;
     grid-template-columns: 1fr 1.2fr;
@@ -687,6 +715,7 @@
     border-color: var(--verde-sena);
 }
 
+/* Permite scroll horizontal en tablas cuando el contenido supera el ancho disponible */
 .table-responsive {
     overflow-x: auto;
 }
@@ -711,6 +740,7 @@
     border-bottom: 1px solid #E2E8F0;
 }
 
+/* Etiquetas de estado para las fichas en la tabla administrativa */
 .badge-table {
     padding: 4px 10px;
     border-radius: 20px;
@@ -739,6 +769,7 @@
     color: var(--rojo-error);
 }
 
+/* Botones compactos de acción dentro de la tabla */
 .btn-mini {
     border: none;
     padding: 7px 12px;
@@ -758,6 +789,7 @@
     color: var(--blanco);
 }
 
+/* Adaptación en pantallas medianas y pequeñas para el panel de administración */
 @media (max-width: 900px) {
     .kpi-grid {
         grid-template-columns: repeat(2, 1fr);
@@ -823,13 +855,13 @@
     margin-bottom: 18px;
 }
 
+/* Campo diseñado para ingresar códigos numéricos de verificación */
 .code-input {
     text-align: center;
     letter-spacing: 8px;
-    font-size: 1.35rem !important;
+    font-size: 1.35rem !important; /* Sobrescribe el tamaño base del input para mayor legibilidad */
     font-weight: 700;
 }
-
 
 /* =========================================
    BOTÓN ESCÁNER QR EN ADMINISTRADOR
